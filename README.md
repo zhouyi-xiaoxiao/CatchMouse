@@ -7,6 +7,8 @@ Jump the mouse cursor between displays with a global keyboard shortcut.
 Version 2.1.0, 30 May 2026 · macOS 11 or later · MIT license · no binary
 release: [build it from source](#install) with the Xcode Command Line Tools.
 
+**Status & Compatibility (checked 2026-12-13).** CatchMouse v2.1.0 supports macOS 11 or later and does not require Accessibility permission.
+
 A modern, **Apple-Silicon-native** reimplementation of the classic
 [CatchMouse](https://github.com/round/CatchMouse) utility (v1.2, ftnew.com,
 2011), which shipped only as a 32/64-bit **Intel** binary and runs on Apple
