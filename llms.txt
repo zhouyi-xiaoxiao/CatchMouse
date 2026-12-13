@@ -1,0 +1,34 @@
+# CatchMouse
+
+> A dependency-free Swift menu-bar utility that moves the cursor between displays with global shortcuts on macOS.
+
+## Overview
+
+- Repository: https://github.com/zhouyi-xiaoxiao/CatchMouse
+- Author: Zhouyi Xiaoxiao, University of Bristol
+- Portfolio: https://zhouyixiaoxiao.com/
+- License: MIT
+
+## Start here
+
+Read `README.md` for the project scope, installation, usage, and limitations.
+
+## Source and verification
+
+- Source tree: https://github.com/zhouyi-xiaoxiao/CatchMouse/tree/main
+- Issues: https://github.com/zhouyi-xiaoxiao/CatchMouse/issues
+- Citation metadata: `CITATION.cff`
+
+## Questions
+
+The README contains an answer-first FAQ grounded in the repository's source and tests.
+
+## Related
+
+- https://github.com/zhouyi-xiaoxiao/apple-silicon-memory-governor
+- https://github.com/zhouyi-xiaoxiao/apple-silicon-media-arbiter
+- https://github.com/zhouyi-xiaoxiao/CatchMouse
+- https://github.com/zhouyi-xiaoxiao/atlas-claude-tab
+- https://github.com/zhouyi-xiaoxiao/pro-agent-bridge
+- https://github.com/zhouyi-xiaoxiao/codex-skills-public-collection
+- https://github.com/zhouyi-xiaoxiao

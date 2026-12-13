@@ -134,3 +134,23 @@ or artwork from the original is included.
 ---
 
 Xiaoxiao Zhouyi · [zhouyixiaoxiao.com](https://zhouyixiaoxiao.com/)
+
+
+## FAQ / Common Questions
+
+### What does CatchMouse do?
+
+It moves the cursor to a selected display or cycles between displays from global keyboard shortcuts, with a menu-bar agent and scriptable CLI verbs.
+
+### Does it require Accessibility permission?
+
+No. Cursor movement uses `CGWarpMouseCursorPosition` rather than synthetic events, as documented in the feature list.
+
+### How do I build it?
+
+Install the Xcode Command Line Tools, run `./build_app.sh`, and copy the resulting `build/CatchMouse.app` to `/Applications`. `swift build` is the development check.
+
+## Related Projects & Author
+
+- [Apple Silicon Memory Governor](https://github.com/zhouyi-xiaoxiao/apple-silicon-memory-governor) and [Apple Silicon Media Arbiter](https://github.com/zhouyi-xiaoxiao/apple-silicon-media-arbiter) cover related Apple Silicon tooling.
+- [Author and portfolio](https://zhouyixiaoxiao.com/) · [GitHub](https://github.com/zhouyi-xiaoxiao).
