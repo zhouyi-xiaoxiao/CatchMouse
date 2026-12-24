@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.1.1
+
+### Added
+- Downloadable universal build (`arm64` + `x86_64`) with a SHA-256 file. It is
+  signed ad hoc and not notarised; the README explains how to open it.
+- Unit tests for display ordering, next/previous cycling, shortcut storage and
+  matching saved shortcuts to monitors. They run on pull requests and on `main`.
+
+### Changed
+- `build_app.sh` shows compiler errors, and `REQUIRE_UNIVERSAL=1` makes it fail
+  when either architecture cannot be built.
+- Display ordering and cycling moved out of `DisplayManager` so they can be
+  tested. The app behaves as it did in 2.1.0.
+
 ## 2.1.0
 
 ### Added

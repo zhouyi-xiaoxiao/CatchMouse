@@ -4,10 +4,8 @@ Jump the mouse cursor between displays with a global keyboard shortcut.
 
 ![Schematic of the CatchMouse menu-bar menu and Preferences window](docs/catchmouse-overview.svg)
 
-Version 2.1.0, 30 May 2026 · macOS 11 or later · MIT license · no binary
-release: [build it from source](#install) with the Xcode Command Line Tools.
-
-**Status & Compatibility (checked 2026-12-13).** CatchMouse v2.1.0 supports macOS 11 or later and does not require Accessibility permission.
+Version 2.1.1, December 2026 · macOS 11 or later · Apple Silicon and Intel ·
+MIT license · [download](#install) or [build from source](#build-from-source).
 
 A modern, **Apple-Silicon-native** reimplementation of the classic
 [CatchMouse](https://github.com/round/CatchMouse) utility (v1.2, ftnew.com,
@@ -40,11 +38,49 @@ small, dependency-free menu-bar agent built with the modern toolchain.
   `CGWarpMouseCursorPosition` rather than synthetic events.
 - **Scriptable** — the same actions are available as CLI verbs, so you can
   bind them to your own launcher or window manager.
-- **Native** — runs natively on Apple Silicon (`arm64`); `build_app.sh` also
-  adds an `x86_64` slice for Intel Macs when the toolchain allows, producing a
-  universal binary. No Rosetta needed.
+- **Native** — the download is a universal binary with `arm64` and `x86_64`
+  slices, so it runs on Apple Silicon and Intel Macs without Rosetta.
 
 ## Install
+
+### Download
+
+1. From the [latest release](https://github.com/zhouyi-xiaoxiao/CatchMouse/releases/latest),
+   download `CatchMouse-2.1.1.zip` and `CatchMouse-2.1.1.zip.sha256` into the
+   same folder.
+2. Check the download. In Terminal:
+
+   ```sh
+   cd ~/Downloads
+   shasum -a 256 -c CatchMouse-2.1.1.zip.sha256
+   ```
+
+   It should print `CatchMouse-2.1.1.zip: OK`. This shows that the file matches
+   the one on the release page; it does not prove who built it. If your browser
+   unpacked the zip and removed it, download it again with automatic unpacking
+   turned off.
+3. Unzip it, move `CatchMouse.app` to `/Applications`, and open it. macOS will
+   block it the first time.
+4. Allow this one app:
+   - **macOS 15 or later:** click **Done** in the warning, not **Move to
+     Trash**. Open **System Settings → Privacy & Security** and scroll down to
+     **Security**. Next to *“CatchMouse” was blocked to protect your Mac*, click
+     **Open Anyway**; it is there for about an hour after you tried to open the
+     app. macOS asks once more: confirm, and enter your password if it wants one.
+   - **macOS 11 to 14:** Control-click the app in Finder, choose **Open**, then
+     click **Open** in the dialog.
+
+   macOS remembers the choice for this copy of the app. A new version has to be
+   allowed again. On a Mac managed by an organisation these options may be
+   missing.
+5. A cursor icon appears in the menu bar. There is no Dock icon or window.
+
+**Why macOS blocks it.** The app is signed ad hoc, not with an Apple Developer ID,
+and it has not been notarised, so Apple has neither identified the developer nor
+scanned the app. Apple explains the warning and the risk in
+[Safely open apps on your Mac](https://support.apple.com/en-us/102445). If you
+would rather not allow it, build it yourself; an app built on your own Mac is
+not blocked this way.
 
 ### Build from source
 
@@ -104,24 +140,45 @@ CatchMouse --version     # print the version
 CatchMouse --help        # print all verbs and their short forms
 ```
 
-(The binary inside the bundle is at
-`build/CatchMouse.app/Contents/MacOS/CatchMouse`.)
+(The binary is inside the app, for example at
+`/Applications/CatchMouse.app/Contents/MacOS/CatchMouse`.)
 
 ## Development
 
 ```sh
 swift build            # debug build
 swift run CatchMouse --list
+./scripts/test.sh      # unit tests
 ./build_app.sh         # release .app bundle (universal when possible)
+./scripts/package.sh   # universal bundle packed as dist/CatchMouse-<version>.zip
+./scripts/verify_package.sh dist/CatchMouse-2.1.1.zip
 ```
 
 - `DisplayManager.swift` — enumerate displays, compute centres, warp the cursor
+- `DisplayLayout.swift` — display ordering, cycling and matching, without system calls
 - `HotKeyCenter.swift` — Carbon `RegisterEventHotKey` wrapper for global hotkeys
 - `Shortcuts.swift` / `KeyCombo.swift` — default shortcuts and key-combo model
 - `HotKeyStore.swift` — per-display bindings saved by display UUID
 - `PreferencesWindowController.swift` / `HotKeyRecorderView.swift` — Preferences window and click-to-record control
 - `AppDelegate.swift` / `StatusMenuController.swift` — menu-bar item, wiring, display-change handling
 - `CLI.swift` / `main.swift` — scriptable `--list` / `--move*` verbs and entry point
+
+### Releasing
+
+Update the version in `Resources/Info.plist`, `CLI.swift`, this README and
+`CHANGELOG.md`, then push a tag such as `v2.1.1`. The release workflow runs the
+tests, builds and checks the zip, and attaches it to a GitHub release with its
+SHA-256 file. It publishes nothing if a check fails or the tag does not match the
+version.
+
+### What notarisation would need
+
+Releases are not notarised yet. It would take a paid Apple Developer Program
+membership, a Developer ID Application certificate, signing with that certificate
+with the hardened runtime and a secure timestamp turned on, submitting the build
+with `xcrun notarytool`, and attaching the ticket with `xcrun stapler`. The
+release workflow would also need the certificate and an App Store Connect key as
+repository secrets.
 
 ## Credits
 
@@ -136,21 +193,6 @@ or artwork from the original is included.
 ---
 
 Xiaoxiao Zhouyi · [zhouyixiaoxiao.com](https://zhouyixiaoxiao.com/)
-
-
-## FAQ / Common Questions
-
-### What does CatchMouse do?
-
-It moves the cursor to a selected display or cycles between displays from global keyboard shortcuts, with a menu-bar agent and scriptable CLI verbs.
-
-### Does it require Accessibility permission?
-
-No. Cursor movement uses `CGWarpMouseCursorPosition` rather than synthetic events, as documented in the feature list.
-
-### How do I build it?
-
-Install the Xcode Command Line Tools, run `./build_app.sh`, and copy the resulting `build/CatchMouse.app` to `/Applications`. `swift build` is the development check.
 
 ## Related Projects & Author
 
