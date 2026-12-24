@@ -8,10 +8,13 @@ import Foundation
 final class HotKeyStore {
     static let shared = HotKeyStore()
 
-    private let defaults = UserDefaults.standard
+    private let defaults: UserDefaults
     private let perDisplayKey = "perDisplayBindings.v1"
     private let nextKey = "nextBinding.v1"
     private let prevKey = "prevBinding.v1"
+
+    /// The app uses `.standard`; tests pass their own.
+    init(defaults: UserDefaults = .standard) { self.defaults = defaults }
 
     // MARK: - Per-display bindings
 

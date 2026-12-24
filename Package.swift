@@ -14,6 +14,11 @@ let package = Package(
                 .linkedFramework("CoreGraphics"),
                 .linkedFramework("ColorSync")
             ]
+        ),
+        .testTarget(
+            name: "CatchMouseTests",
+            dependencies: ["CatchMouse"],
+            path: "Tests/CatchMouseTests"
         )
     ]
 )
