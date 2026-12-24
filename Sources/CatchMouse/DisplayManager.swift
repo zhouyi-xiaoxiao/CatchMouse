@@ -18,10 +18,7 @@ final class DisplayManager {
         guard CGGetActiveDisplayList(0, nil, &count) == .success, count > 0 else { return [] }
         var ids = [CGDirectDisplayID](repeating: 0, count: Int(count))
         guard CGGetActiveDisplayList(count, &ids, &count) == .success else { return [] }
-        return Array(ids.prefix(Int(count))).sorted {
-            let a = CGDisplayBounds($0), b = CGDisplayBounds($1)
-            return a.minX != b.minX ? a.minX < b.minX : a.minY < b.minY
-        }
+        return DisplayLayout.ordered(Array(ids.prefix(Int(count))), bounds: CGDisplayBounds)
     }
 
     /// Centre point of a display in global coordinates.
@@ -41,21 +38,15 @@ final class DisplayManager {
     /// The display currently containing the cursor (falls back to the main display).
     func currentDisplay() -> CGDirectDisplayID {
         let point = CGEvent(source: nil)?.location ?? .zero
-        let ids = orderedDisplays()
-        return ids.first(where: { CGDisplayBounds($0).contains(point) }) ?? CGMainDisplayID()
+        return DisplayLayout.display(containing: point, in: orderedDisplays(), bounds: CGDisplayBounds)
+            ?? CGMainDisplayID()
     }
 
     /// Move the cursor to the next (or previous) display, wrapping around.
     func moveToAdjacentDisplay(forward: Bool) {
-        let ids = orderedDisplays()
-        guard ids.count > 1 else {
-            if let only = ids.first { moveCursor(to: only) }
-            return
+        if let target = DisplayLayout.neighbour(of: currentDisplay(), in: orderedDisplays(), forward: forward) {
+            moveCursor(to: target)
         }
-        let index = ids.firstIndex(of: currentDisplay()) ?? 0
-        let step = forward ? 1 : -1
-        let next = ((index + step) % ids.count + ids.count) % ids.count
-        moveCursor(to: ids[next])
     }
 
     // MARK: - Stable identity (survives reconnect / reordering)
@@ -67,11 +58,13 @@ final class DisplayManager {
         if let uuid = CGDisplayCreateUUIDFromDisplayID(id)?.takeRetainedValue() {
             return CFUUIDCreateString(nil, uuid) as String
         }
-        return "v\(CGDisplayVendorNumber(id))-m\(CGDisplayModelNumber(id))-s\(CGDisplaySerialNumber(id))"
+        return DisplayLayout.fallbackKey(vendor: CGDisplayVendorNumber(id),
+                                         model: CGDisplayModelNumber(id),
+                                         serial: CGDisplaySerialNumber(id))
     }
 
     /// The currently-active display matching a previously stored stable key.
     func display(forStableKey key: String) -> CGDirectDisplayID? {
-        orderedDisplays().first { stableKey(for: $0) == key }
+        DisplayLayout.display(forStableKey: key, in: orderedDisplays(), stableKey: stableKey)
     }
 }
