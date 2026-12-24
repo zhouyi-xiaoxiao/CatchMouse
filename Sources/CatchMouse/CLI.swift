@@ -1,7 +1,7 @@
 import CoreGraphics
 import Foundation
 
-let appVersion = "2.1.0"
+let appVersion = "2.1.1"
 
 private let helpText = """
 CatchMouse \(appVersion) — jump the mouse cursor between displays.

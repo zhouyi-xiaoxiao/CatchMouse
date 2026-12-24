@@ -19,10 +19,6 @@ Read `README.md` for the project scope, installation, usage, and limitations.
 - Issues: https://github.com/zhouyi-xiaoxiao/CatchMouse/issues
 - Citation metadata: `CITATION.cff`
 
-## Questions
-
-The README contains an answer-first FAQ grounded in the repository's source and tests.
-
 ## Related
 
 - https://github.com/zhouyi-xiaoxiao/apple-silicon-memory-governor

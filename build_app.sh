@@ -6,6 +6,7 @@
 # universal binary, then assembles and ad-hoc-signs the .app. Requires only the
 # Xcode Command Line Tools (swiftc, lipo, codesign) — no full Xcode install. If
 # the x86_64 slice can't be built, it ships arm64-only (still Apple Silicon native).
+# Set REQUIRE_UNIVERSAL=1 to fail instead, as CI and release builds do.
 #
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -22,8 +23,11 @@ slices=()
 for arch in arm64 x86_64; do
     echo "› Compiling ${arch} slice …"
     if swiftc -O -sdk "$SDK" -target "${arch}-apple-macos${MIN_MACOS}" \
-        "${FRAMEWORKS[@]}" "${SRCS[@]}" -o "build/arch/${APP_NAME}-${arch}" 2>/dev/null; then
+        "${FRAMEWORKS[@]}" "${SRCS[@]}" -o "build/arch/${APP_NAME}-${arch}"; then
         slices+=("build/arch/${APP_NAME}-${arch}")
+    elif [ "${REQUIRE_UNIVERSAL:-0}" = 1 ]; then
+        echo "error: could not build the ${arch} slice" >&2
+        exit 1
     else
         echo "  ${arch} slice unavailable — skipping"
     fi
